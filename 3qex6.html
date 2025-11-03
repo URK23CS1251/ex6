@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Calculator</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #2193b0, #6dd5ed);
+      padding: 50px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #003366;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0055aa;
+    }
+    .result {
+      margin-top: 20px;
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>GST Calculator 💰</h2>
+
+    <label for="amount">Enter Amount (₹):</label>
+    <input type="number" id="amount" placeholder="Enter base amount">
+
+    <label for="gstRate">Select GST Rate (%):</label>
+    <select id="gstRate">
+      <option value="5">5%</option>
+      <option value="12">12%</option>
+      <option value="18">18%</option>
+      <option value="28">28%</option>
+    </select>
+
+    <button id="calculateGST">Calculate GST</button>
+
+    <div class="result">
+      <p><strong>Actual Amount:</strong> ₹<span id="actual">0</span></p>
+      <p><strong>GST Amount:</strong> ₹<span id="gst">0</span></p>
+      <p><strong>Total Amount:</strong> ₹<span id="total">0</span></p>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#calculateGST").click(function(){
+        let amount = parseFloat($("#amount").val());
+        let gstRate = parseFloat($("#gstRate").val());
+
+        if(isNaN(amount) || amount <= 0){
+          alert("Please enter a valid amount!");
+          return;
+        }
+
+        let gstAmount = (amount * gstRate) / 100;
+        let totalAmount = amount + gstAmount;
+
+        $("#actual").text(amount.toFixed(2));
+        $("#gst").text(gstAmount.toFixed(2));
+        $("#total").text(totalAmount.toFixed(2));
+      });
+
+      // Add interactivity
+      $("#gstRate, #amount").change(function(){
+        $("#actual, #gst, #total").text("0");
+      });
+    });
+  </script>
+</body>
+</html>

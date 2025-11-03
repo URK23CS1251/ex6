@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Order Form</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f8b500, #fceabb);
+      padding: 40px;
+    }
+    .container {
+      background-color: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 25px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #8B0000;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #8B0000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #a52a2a;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍰 Cake Order Form 🍰</h2>
+
+    <label for="cakeType">Select Cake Type:</label>
+    <select id="cakeType">
+      <option value="500">Chocolate Cake - ₹500</option>
+      <option value="600">Black Forest - ₹600</option>
+      <option value="700">Red Velvet - ₹700</option>
+      <option value="800">Cheesecake - ₹800</option>
+    </select>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" min="1" value="1">
+
+    <label>Extra Toppings:</label>
+    <input type="checkbox" class="topping" value="50"> Cherries (₹50)<br>
+    <input type="checkbox" class="topping" value="100"> Nuts (₹100)<br>
+    <input type="checkbox" class="topping" value="150"> Ice Cream (₹150)<br>
+
+    <button id="calcTotal">Calculate Total</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#calcTotal").click(function(){
+        let basePrice = parseInt($("#cakeType").val());
+        let quantity = parseInt($("#quantity").val());
+        let toppingTotal = 0;
+
+        $(".topping:checked").each(function(){
+          toppingTotal += parseInt($(this).val());
+        });
+
+        let total = (basePrice + toppingTotal) * quantity;
+        $("#output").html("🎂 Total Order Amount: ₹" + total);
+      });
+
+      // Optional: instant update on selection change
+      $("#cakeType, #quantity, .topping").change(function(){
+        $("#output").html("");
+      });
+    });
+  </script>
+</body>
+</html>
